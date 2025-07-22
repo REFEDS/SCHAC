@@ -56,13 +56,16 @@ def covert_schemaname(attributeName):
    s= attributeName
 
    if s.startswith('eduPerson'):
-      return ("eduperson" + replace_capitals(s[9:]).replace("_i_d", "_id").replace("_d_n", "_dn"))
+      return ("eduperson" + fixName(replace_capitals(s[9:])))
    elif s.startswith('voPerson'):
-      return ("voperson" + replace_capitals(s[7:]).replace("_i_d", "_id").replace("_d_n", "_dn"))
+      return ("voperson" + fixName(replace_capitals(s[7:])))
    elif s.startswith('Schac'):
-      return ("schac" + replace_capitals(s[5:]).replace("_i_d", "_id").replace("_d_n", "_dn"))
+      return ("schac" + fixName(replace_capitals(s[5:])))
    else:
-      return (replace_capitals(s).replace("_u_r_i", "_uri").replace("_s_m_i_m_e", "_smime"))
+      return (fixName(replace_capitals(s)))
+
+def fixName(name):
+   return name.replace("_i_d", "_id").replace("_d_n", "_dn").replace("_u_r_i", "_uri").replace("_s_m_i_m_e", "_smime")
 
 def mapType(equality, multivalued = False):
    
@@ -83,8 +86,8 @@ def main(argv):
    schema = { 
       "$id": "https://refeds.org/schemas/vc/schac_1_6_0.json",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
-      "$comment": "This schema implements the SCHAC schema version 1.6.0 (23 May 2022) - https://refeds.org/specifications/schac - This schema is maintained by REFEDs (https://refeds.org). The mission of REFEDS (the Research and Education FEDerations group) is to be the voice that articulates the mutual needs of research and education identity federations worldwide.",
-      "title": "SCHAC_credentials",
+      "$comment": "This schema implements SCHAC (SCHema for ACademia) version 1.6.0 (23 May 2022) - https://refeds.org/specifications/schac - This schema is maintained by REFEDs (https://refeds.org). The mission of REFEDS (the Research and Education FEDerations group) is to be the voice that articulates the mutual needs of research and education identity federations worldwide.",
+      "title": "SCHACcredentials",
       "description": "Schema for verifiable credential claims describing a user in the context of SCHAC",
       "type": "object",
       "properties": {
@@ -104,17 +107,10 @@ def main(argv):
 
    for a in att:
       name = covert_schemaname(a['name'])
-
-      p(a['equality'])
-      p(('singleValue' in a))
-
       object_props[name] = {
          "type": mapType(a['equality'], ('singleValue' in a)),
          "description": a['description'],
       }
-      # handle enums
-      #if 'format' in a.keys():
-      #   object_props[name]['enum'] = a['format']
 
       # TODO: validate these
       # TODO: we still have several format and pattern definitions missing
@@ -127,11 +123,14 @@ def main(argv):
             object_props[name]['type'] = "integer"
             object_props[name]['deprecated'] = True
 
-   schema["properties"]["credentialSubject"]["properties"] = object_props
+         case "schacDateOfBirth":
+            object_props[name]['maxLength'] = 8
 
-   pj(schema)
-   
-   #write_file(schema, schemaFile, mkpath=False, overwrite=True, type='json')
+         case "schacCountryOfCitizenship" | "schacCountryOfResidence":
+            object_props[name]['maxLength'] = 2
+
+   schema["properties"]["credentialSubject"]["properties"] = object_props
+   write_file(schema, schemaFile, mkpath=False, overwrite=True, type='json')
 
 if __name__ == "__main__":
    main(sys.argv[1:])
