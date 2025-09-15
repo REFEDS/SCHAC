@@ -81,21 +81,9 @@ def mapType(equality, multivalued = False):
       return None        
 
 def main(argv):
-   schemaFile = "schac_1_6_0.json"
-
-   schema = { 
-      "$id": "https://refeds.org/schemas/vc/schac_1_6_0.json",
-      "$schema": "https://json-schema.org/draft/2020-12/schema",
-      "$comment": "This schema implements SCHAC (SCHema for ACademia) version 1.6.0 (23 May 2022) - https://refeds.org/specifications/schac - This schema is maintained by REFEDs (https://refeds.org). The mission of REFEDS (the Research and Education FEDerations group) is to be the voice that articulates the mutual needs of research and education identity federations worldwide.",
-      "title": "SCHACcredentials",
-      "description": "Schema for verifiable credential claims describing a user in the context of SCHAC",
-      "type": "object",
-      "properties": {
-         "credentialSubject": {
-            "type": "object",
-            "properties": {}
-         }
-      }
+   schemaFile = {
+      "vcdm2.0": "schac_1_6_0.json_vcdm.json",
+      "sdjwt": "schac_1_6_0.json_sdjwt.json"
    }
 
    # Generate object properties based on ldif schema,coverted to json by chatGTP
@@ -129,8 +117,29 @@ def main(argv):
          case "schacCountryOfCitizenship" | "schacCountryOfResidence":
             object_props[name]['maxLength'] = 2
 
-   schema["properties"]["credentialSubject"]["properties"] = object_props
-   write_file(schema, schemaFile, mkpath=False, overwrite=True, type='json')
+   for type,filename in schemaFile.items():
+      schema = { 
+         "$id": "https://refeds.org/schemas/vc/" + filename,
+         "$schema": "https://json-schema.org/draft/2020-12/schema",
+         "$comment": "This schema implements SCHAC (SCHema for ACademia) version 1.6.0 (23 May 2022) - https://refeds.org/specifications/schac - This schema is maintained by REFEDs (https://refeds.org). The mission of REFEDS (the Research and Education FEDerations group) is to be the voice that articulates the mutual needs of research and education identity federations worldwide.",
+         "title": "SCHACcredentials",
+         "description": "Schema for verifiable credential claims describing a user in the context of SCHAC",
+         "type": "object",
+         "properties": {
+            "credentialSubject": {
+               "type": "object",
+               "properties": {}
+            }
+         }
+      }
+
+      match type:
+        case "vcdm2.0":
+            schema["properties"]["credentialSubject"]["properties"] = object_props
+        case "sdjwt":
+            schema["properties"] = object_props
+
+      write_file(schema, filename, mkpath=False, overwrite=True, type='json')
 
 if __name__ == "__main__":
    main(sys.argv[1:])

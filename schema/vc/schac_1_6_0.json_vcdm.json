@@ -1,5 +1,5 @@
 {
-    "$id":"https://refeds.org/schemas/vc/schac_1_6_0.json",
+    "$id":"https://refeds.org/schemas/vc/schac_1_6_0.json_vcdm.json",
     "$schema":"https://json-schema.org/draft/2020-12/schema",
     "$comment":"This schema implements SCHAC (SCHema for ACademia) version 1.6.0 (23 May 2022) - https://refeds.org/specifications/schac - This schema is maintained by REFEDs (https://refeds.org). The mission of REFEDS (the Research and Education FEDerations group) is to be the voice that articulates the mutual needs of research and education identity federations worldwide.",
     "title":"SCHACcredentials",
