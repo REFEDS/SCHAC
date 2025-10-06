@@ -1,0 +1,186 @@
+{
+  "schema": {
+    "version": "1.6.0",
+    "description": "SCHema for ACademia (SCHAC) Attribute definitions for individual data",
+    "objectIdentifiers": {
+      "GEANT": "1.3.6.1.4.1.25178",
+      "schac": "GEANT:1",
+      "schacExperimental": "schac:0",
+      "schacObjectClass": "schac:1",
+      "schacAttributeType": "schac:2",
+      "schacExpObjClass": "schacExperimental:1",
+      "schacExpAttr": "schacExperimental:2"
+    },
+    "attributes": [
+      {
+        "id": "schacAttributeType:1",
+        "name": "schacMotherTongue",
+        "description": "RFC 3066 code for preferred language of communication",
+        "equality": "caseExactMatch",
+        "singleValue": true,
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "examples": ["fr", "es-ES"]
+      },
+      {
+        "id": "schacAttributeType:2",
+        "name": "schacGender",
+        "description": "Representation of human sex (see ISO 5218). Deprecated as of SCHAC 1.6.0",
+        "equality": "integerMatch",
+        "singleValue": true,
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.27",
+        "format": {
+          "0": "Not known",
+          "1": "Male",
+          "2": "Female",
+          "9": "Not specified"
+        },
+        "example": "2"
+      },
+      {
+        "id": "schacAttributeType:3",
+        "name": "schacDateOfBirth",
+        "description": "Date of birth (format YYYYMMDD, only numeric chars)",
+        "equality": "numericStringMatch",
+        "ordering": "numericStringOrderingMatch",
+        "substring": "numericStringSubstringsMatch",
+        "singleValue": true,
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.36",
+        "example": "19660412"
+      },
+      {
+        "id": "schacAttributeType:4",
+        "name": "schacPlaceOfBirth",
+        "description": "Birth place of a person",
+        "equality": "caseIgnoreMatch",
+        "ordering": "caseIgnoreOrderingMatch",
+        "substring": "caseIgnoreSubstringsMatch",
+        "singleValue": true,
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "example": "Algeciras, Spain"
+      },
+      {
+        "id": "schacAttributeType:5",
+        "name": "schacCountryOfCitizenship",
+        "description": "Country of citizenship of a person. Format two-letter acronym according to ISO 3166-1 alpha 2",
+        "equality": "caseIgnoreMatch",
+        "singleValue": true,
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "example": "es"
+      },
+      {
+        "id": "schacAttributeType:6",
+        "name": "schacSn1",
+        "description": "First surname of a person",
+        "equality": "caseIgnoreMatch",
+        "ordering": "caseIgnoreOrderingMatch",
+        "substring": "caseIgnoreSubstringsMatch",
+        "singleValue": true,
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "examples": [
+          "Lopez de la Moraleda",
+          "Wolniewicz"
+        ]
+      },
+      {
+        "id": "schacAttributeType:7",
+        "name": "schacSn2",
+        "description": "Second surname of a person",
+        "equality": "caseIgnoreMatch",
+        "ordering": "caseIgnoreOrderingMatch",
+        "substring": "caseIgnoreSubstringsMatch",
+        "singleValue": true,
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "examples": [
+          "de Las Altas Alcurnias",
+          "Gorecka"
+        ]
+      },
+      {
+        "id": "schacAttributeType:8",
+        "name": "schacPersonalTitle",
+        "description": "RFC1274: personal title",
+        "equality": "caseIgnoreMatch",
+        "substring": "caseIgnoreSubstringsMatch",
+        "singleValue": true,
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "example": "Prof"
+      },
+      {
+        "id": "schacAttributeType:9",
+        "name": "schacHomeOrganization",
+        "description": "Domain name of the home organization",
+        "equality": "caseIgnoreMatch",
+        "substring": "caseIgnoreSubstringsMatch",
+        "singleValue": true,
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "example": "tut.fi"
+      },
+      {
+        "id": "schacAttributeType:10",
+        "name": "schacHomeOrganizationType",
+        "description": "Type of the home organization",
+        "equality": "caseIgnoreMatch",
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "examples": [
+          "urn:schac.org:schac:homeOrganizationType:int:university",
+          "urn:schac.org:schac:homeOrganizationType:int:uas",
+          "urn:schac.org:schac:homeOrganizationType:int:research-institution",
+          "urn:schac.org:schac:homeOrganizationType:int:university-hospital",
+          "urn:schac.org:schac:homeOrganizationType:int:nren",
+          "urn:schac.org:schac:homeOrganizationType:int:other",
+          "urn:schac.org:schac:homeOrganizationType:ch:vho",
+          "urn:schac.org:schac:homeOrganizationType:es:opi"
+        ]
+      },
+      {
+        "id": "schacAttributeType:11",
+        "name": "schacCountryOfResidence",
+        "description": "Country of residence of a person. Format two-letter acronym according to ISO 3166-1 alpha 2",
+        "equality": "caseIgnoreMatch",
+        "singleValue": true,
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "example": "es"
+      },
+      {
+        "id": "schacAttributeType:12",
+        "name": "schacUserPresenceID",
+        "description": "Used to store a set of values related to the network presence",
+        "equality": "caseExactMatch",
+        "substring": "caseExactSubstringsMatch",
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "examples": [
+          "xmpp:pepe@im.univx.es",
+          "sip:jose.perez@myweb.es",
+          "sip:+34-95-505-6600@univx.es;transport=TCP;user=phone",
+          "sips:alice@atlanta.com?subject=project%20x&priority=urgent",
+          "h323:pepe@myweb.fi:808;pars",
+          "skype:pepe.perez"
+        ]
+      },
+      {
+        "id": "schacAttributeType:13",
+        "name": "schacPersonalPosition",
+        "description": "Position inside an institution",
+        "equality": "caseIgnoreMatch",
+        "substring": "caseIgnoreSubstringsMatch",
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "example": "urn:schac.org:schac:personalPosition:pl:umk.pl:programmer"
+      },
+      {
+        "id": "schacAttributeType:14",
+        "name": "schacPersonalUniqueCode",
+        "description": "unique code for the subject",
+        "equality": "caseIgnoreMatch",
+        "ordering": "caseIgnoreOrderingMatch",
+        "substring": "caseIgnoreSubstringsMatch",
+        "syntaxOID": "1.3.6.1.4.1.1466.115.121.1.15",
+        "examples": [
+          "urn:schac.org:schac:personalUniqueCode:int:studentID:<country-code>:<code>",
+          "urn:schac.org:schac:personalUniqueCode:fi:tut.fi:hetu:010161-995A",
+          "urn:schac.org:schac:personalUniqueCode:es:uma:estudiante:a3b123c12",
+          "urn:schac.org:schac:personalUniqueCode:se:LIN:studentId:20001234"
+        ]
+      }
+    ]
+  }
+}

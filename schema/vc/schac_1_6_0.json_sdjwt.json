@@ -1,0 +1,82 @@
+{
+    "$id":"https://refeds.org/schemas/vc/schac_1_6_0.json_sdjwt.json",
+    "$schema":"https://json-schema.org/draft/2020-12/schema",
+    "$comment":"This schema implements SCHAC (SCHema for ACademia) version 1.6.0 (23 May 2022) - https://refeds.org/specifications/schac - This schema is maintained by REFEDs (https://refeds.org). The mission of REFEDS (the Research and Education FEDerations group) is to be the voice that articulates the mutual needs of research and education identity federations worldwide.",
+    "title":"SCHACcredentials",
+    "description":"Schema for verifiable credential claims describing a user in the context of SCHAC",
+    "type":"object",
+    "properties":{
+        "schac_mother_tongue":{
+            "type":"string",
+            "description":"RFC 3066 code for preferred language of communication"
+        },
+        "schac_gender":{
+            "type":"integer",
+            "description":"Representation of human sex (see ISO 5218). Deprecated as of SCHAC 1.6.0",
+            "deprecated":true
+        },
+        "schac_date_of_birth":{
+            "type":"number",
+            "description":"Date of birth (format YYYYMMDD, only numeric chars)",
+            "maxLength":8
+        },
+        "schac_place_of_birth":{
+            "type":"string",
+            "description":"Birth place of a person"
+        },
+        "schac_country_of_citizenship":{
+            "type":"string",
+            "description":"Country of citizenship of a person. Format two-letter acronym according to ISO 3166-1 alpha 2",
+            "maxLength":2
+        },
+        "schac_sn1":{
+            "type":"string",
+            "description":"First surname of a person"
+        },
+        "schac_sn2":{
+            "type":"string",
+            "description":"Second surname of a person"
+        },
+        "schac_personal_title":{
+            "type":"string",
+            "description":"RFC1274: personal title"
+        },
+        "schac_home_organization":{
+            "type":"string",
+            "description":"Domain name of the home organization"
+        },
+        "schac_home_organization_type":{
+            "type":"array",
+            "description":"Type of the home organization",
+            "anyof":{
+                "type":"uri"
+            }
+        },
+        "schac_country_of_residence":{
+            "type":"string",
+            "description":"Country of residence of a person. Format two-letter acronym according to ISO 3166-1 alpha 2",
+            "maxLength":2
+        },
+        "schac_user_presence_id":{
+            "type":"array",
+            "description":"Used to store a set of values related to the network presence",
+            "anyof":{
+                "type":"uri"
+            }
+        },
+        "schac_personal_position":{
+            "type":"array",
+            "description":"Position inside an institution",
+            "anyof":{
+                "type":"uri"
+            }
+        },
+        "schac_personal_unique_code":{
+            "type":"array",
+            "description":"unique code for the subject",
+            "anyof":{
+                "type":"uri"
+            }
+        }
+    }
+}
